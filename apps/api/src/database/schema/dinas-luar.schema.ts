@@ -1,8 +1,8 @@
 import { mysqlTable, int, date, datetime, varchar, text, mysqlEnum } from 'drizzle-orm/mysql-core';
 
 export const dinasLuarApproval = mysqlTable('tbDinasLuarApproval', {
-  id: int('id').primaryKey().autoincrement().unsigned(),
-  idtbPegawai: int('idtbPegawai').notNull().unsigned(),
+  id: int('id').primaryKey().autoincrement(),
+  idtbPegawai: int('idtbPegawai').notNull(),
   tgl: date('tgl').notNull(),
   status: mysqlEnum('status', ['pending', 'approved', 'rejected'])
     .notNull()

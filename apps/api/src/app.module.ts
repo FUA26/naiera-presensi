@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 
-import { LinksModule } from './links/links.module';
 import { DatabaseModule } from './database/database.module';
 import { AuthModule } from './auth/auth.module';
 import { AttendanceModule } from './attendance/attendance.module';
@@ -20,7 +19,6 @@ import { AppController } from './app.controller';
     DatabaseModule,
     AuthModule,
     AttendanceModule,
-    LinksModule,
   ],
   controllers: [AppController],
   providers: [AppService],
