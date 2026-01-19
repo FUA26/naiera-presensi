@@ -8,6 +8,8 @@ import {
 } from 'drizzle-orm/mysql-core';
 
 export const pegawai = mysqlTable('tbPegawai', {
+  deviceId: varchar('device_id', { length: 200 }),
+  idAtasan: int('idAtasan'),
   idtbPegawai: int('idtbPegawai').primaryKey().autoincrement(),
   nipLama: varchar('nipLama', { length: 9 }).default(''),
   nipBaru: varchar('nipBaru', { length: 25 }).notNull().default(''),
