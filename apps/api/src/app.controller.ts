@@ -8,8 +8,18 @@ export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Get health check message' })
-  @ApiResponse({ status: 200, description: 'Returns a welcome message' })
+  @ApiOperation({
+    summary: 'Health check endpoint',
+    description: 'Simple endpoint to check if the API is running. Returns a welcome message.',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'API is running',
+    schema: {
+      type: 'string',
+      example: 'Hello World!',
+    },
+  })
   getHello(): string {
     return this.appService.getHello();
   }
